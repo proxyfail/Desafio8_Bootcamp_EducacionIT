@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-nestjs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-nestjs
+  template:
+    metadata:
+      labels:
+        app: app-nestjs
+    spec:
+      containers:
+      - name: app-nestjs
+        image: yosoyfunes/app-template-nestjs:latest
+        env:
+        - name: DATABASE_HOST
+          value: postgres
+        - name: DATABASE_PORT
+          value: "5432"
+        - name: DATABASE_USER
+          value: app_user
+        - name: DATABASE_PASSWORD
+          value: app_password
+        - name: DATABASE_NAME
+          value: app_db
+        ports:
+        - containerPort: 3000
